@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Airspeed · North Sound</title>
+<meta property="og:title" content="Airspeed · North Sound">
+<meta property="og:description" content="Fly a wingsuit through a twisting gorge. Chase nine gates solo or race a friend to the island.">
+<meta property="og:image" content="https://gavi.github.io/airspeed/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>/*css*/</style>
+</head>
+<body>
+<canvas id="screen" aria-label="North Sound wingsuit course"></canvas>
+<div id="shade"></div>
+<header>
+<div class="brand"><svg viewBox="0 0 55 32" fill="currentColor"><path d="M0 27 20 2h12L12 27zm17 0L37 2h11L28 27zm16 0L49 7l5 20z"/></svg> NORTH SOUND</div>
+<div class="tools">
+<button id="view" hidden title="Switch view (C)" aria-label="Switch view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 6.5h4l2-3h6l2 3h4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-11a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="audio" title="Toggle sound" aria-label="Toggle sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M3 9h4l5-5v16l-5-5H3z"/><path id="waves" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+<button id="pause" aria-label="Pause flight" hidden><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></button>
+</div>
+</header>
+<main>
+<div class="small" id="label">WINGSUIT &nbsp;/&nbsp; VALLEY RUN</div>
+<h1 id="title">Airspeed</h1>
+<p id="description">Clear 6 of 9 gates and land on the island.<br>Each missed gate adds 3 seconds.</p>
+<button id="launch" disabled>Loading…</button>
+<button id="multiplayer" disabled>Race a friend</button>
+<div id="other"><button id="practice">Ring run</button><button id="scenic">Scenic flight</button></div>
+<button id="again" hidden>Restart</button>
+<button id="back" hidden>Change flight</button>
+</main>
+<dialog id="room" aria-labelledby="roomTitle">
+<div class="small">NORTH SOUND &nbsp;/&nbsp; DUEL</div>
+<h2 id="roomTitle">Race a friend</h2>
+<p id="info" aria-live="polite"></p>
+<div id="scores" hidden><div id="mine"></div><div id="theirs"></div></div>
+<div id="invite" hidden><strong id="code"></strong>
+<input id="link" readonly aria-label="Room link">
+<div class="row"><button id="copy">Copy link</button><button id="share">Share</button></div></div>
+<button id="roomAction"></button>
+<form id="join"><label for="enter">Or join with an invite</label>
+<div class="row"><input id="enter" placeholder="Room code or link" required autocomplete="off" spellcheck="false" maxlength="220"><button>Join</button></div></form>
+<a id="live" href="https://gavi.github.io/airspeed/" target="_blank" rel="noopener" hidden>Open the online game ↗</a>
+<button id="leave">Back to start</button>
+</dialog>
+<footer><span id="controls">← → &nbsp;Bank &nbsp; &nbsp; ↑ &nbsp;Dive &nbsp; &nbsp; ↓ &nbsp;Pull up &nbsp; &nbsp; F &nbsp;Climb &nbsp; &nbsp; Space &nbsp;Jump &nbsp; &nbsp; P &nbsp;Parachute &nbsp; &nbsp; C &nbsp;View</span><span id="device"></span></footer>
+<aside id="hud" hidden>
+<div id="course" hidden>
+<div id="timing"><span id="timer"></span><span id="tally"></span><div id="ticks"></div><span id="rival"></span></div>
+<div id="nav"><svg viewBox="0 0 42 42" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="arrow"/></svg><div><strong id="turn"></strong><span id="next"></span></div></div>
+<div id="notice"></div><div id="count"></div></div>
+<div id="strip"><span id="gates">0 / 8</span><div id="bar"><div id="progress"></div></div><span id="range">1.22 km</span></div>
+<div id="speed" class="dial"><strong id="velocity"></strong> KM/H</div><div id="alt" class="dial"><strong id="clearance"></strong> M AGL<span id="rate" title="Vertical speed"></span></div>
+<div id="actions">
+<button id="climb" aria-label="Climb" aria-pressed="false" title="Pull up at speed. Tap again to cancel."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 13 8-8 8 8M4 20l8-8 8 8"/></svg><span id="climbText">Climb</span></button>
+<button id="deploy" aria-label="Open parachute"><svg viewBox="0 0 28 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 12a12 11 0 0 1 24 0Q22 9 19 12Q14 9 9 12Q5 9 2 12zM9 12Q9 1 14 1Q19 1 19 12M2 12l12 10 12-10M9 12l5 10 5-10"/><circle cx="14" cy="23" r="1.5" fill="currentColor"/></svg><span id="chuteText">Open chute</span></button>
+</div>
+<div id="advice"></div><div id="stick" hidden><i></i></div>
+</aside>
+<div id="failure" hidden>Graphics interrupted. Reload to try again.</div>
+<script>//bundle</script>
+</body></html>
