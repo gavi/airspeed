@@ -100,13 +100,15 @@ function camera(f) {
   const portrait = clamp((1.18 - wide) * 1.65)
   const level = smooth(f.time / 1.68)
   const start = [
-    (race.live ? f.x : 0) - 1.48 + 0.88 * portrait + 0.078 * sin(clock * 0.34),
+    race.live ? 0 : -1.48 + 0.88 * portrait + 0.078 * sin(clock * 0.34),
     height + 1.99,
-    2.56 + 0.56 * portrait,
+    race.live
+      ? Math.max(3.05, 1.75 / (wide * Math.tan((0.932 + portrait * 0.39) * 0.5)))
+      : 2.56 + 0.56 * portrait,
   ]
   const target = [
-    (race.live ? f.x : 0) - 1.25 + 0.036 * sin(clock * 0.31) + 0.96 * portrait,
-    height + 1.14 - 1.1 * portrait,
+    race.live ? 0 : -1.25 + 0.036 * sin(clock * 0.31) + 0.96 * portrait,
+    height + 1.14 - (race.live ? 0 : 1.1 * portrait),
     -0.32,
   ]
   const initial = norm(sub(target, start))
@@ -131,7 +133,7 @@ function camera(f) {
   )
   eye[1] = Math.max(eye[1], eye[2] > -0.5 ? height + 0.34 : 1.2)
   const vertical = norm(shift(above, side(heading), f.bank * 0.37))
-  if (firstPerson && mode === 'flight') {
+  if (firstPerson && mode === 'flight' && race.phase !== 'countdown') {
     return {
       eye: [f.x, f.y + 0.6, -f.s - 0.49],
       look: rocket,
@@ -212,7 +214,7 @@ function draw() {
   buffer = gfx.upload(body, buffer)
   const objects = [world, island],
     near = [buffer]
-  if (!firstPerson || mode !== 'flight') objects.unshift(buffer)
+  if (!firstPerson || mode !== 'flight' || race.phase === 'countdown') objects.unshift(buffer)
   if (rival && !rival.end && !watching) {
     const distance = Math.hypot(rival.s - f.s, rival.y - f.y, rival.x - f.x)
     if (distance > 0.8 && distance < 200 && rival.s > f.s - 15) {
@@ -251,7 +253,11 @@ function guide(pilot) {
     other = race.opponent
   const countdown = race.phase === 'countdown'
   const watching = f.end && race.live
-  const delta = Math.round((other?.s ?? 0) - f.s)
+  // Estimate both positions at the same race time so packet latency
+  // doesn't put both pilots in the lead when they're side by side.
+  const gap = other ? rivalAt(race.history, f.time).s - f.s : 0
+  const delta = Math.abs(gap) < 1.5 ? 0 : Math.round(gap)
+  $('ticks').hidden = !!watching
   text(
     'count',
     countdown ? String(Math.max(1, Math.min(3, Math.ceil((race.startAt - performance.now()) / 1000)))) : '',

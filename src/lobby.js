@@ -23,6 +23,7 @@ export function lobby(race, unlock) {
     try {
       await navigator.clipboard.writeText(race.url)
       $('copy').textContent = 'Copied'
+      $('link').select()
     } catch {
       $('link').select()
       $('copy').textContent = 'Copy selected link'
